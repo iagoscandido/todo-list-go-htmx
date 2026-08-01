@@ -1,0 +1,14 @@
+{{define "todo-item"}}
+
+<div class="px-6 py-4 flex items-center gap-3">
+  <input
+    type="checkbox"
+    {{if
+    .Completed}}checked{{end}}
+    class="size-5 rounded border-zinc-300"
+  />
+
+  <span>{{.Title}}</span>
+</div>
+
+{{end}}
