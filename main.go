@@ -10,9 +10,6 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-var Todo = models.Todo{}
-var Todos []models.Todo
-
 func homeHandler(c *gin.Context) {
 	rows, err := db.DB.Query("SELECT id, title, completed FROM todos")
 	if err != nil {
@@ -20,10 +17,16 @@ func homeHandler(c *gin.Context) {
 		return
 	}
 
+	defer rows.Close()
+
+	var todos []models.Todo
+
 	for rows.Next() {
 
-		rows.Scan(&Todo.ID, &Todo.Title, &Todo.Completed)
-		Todos = append(Todos, Todo)
+		var todo models.Todo
+
+		rows.Scan(&todo.ID, &todo.Title, &todo.Completed)
+		todos = append(todos, todo)
 	}
 
 	if err := rows.Err(); err != nil {
@@ -32,7 +35,7 @@ func homeHandler(c *gin.Context) {
 	}
 
 	c.HTML(http.StatusOK, "index.html", gin.H{
-		"Todos": Todos,
+		"Todos": todos,
 	})
 }
 
@@ -59,26 +62,28 @@ func addTodoHandler(c *gin.Context) {
 func cancelEditTodo(c *gin.Context) {
 	id := c.Param("id")
 
-	err := db.DB.QueryRow("SELECT id, title, completed FROM todos WHERE id=?", id).Scan(&Todo.ID, &Todo.Title, &Todo.Completed)
+	var todo models.Todo
+
+	err := db.DB.QueryRow("SELECT id, title, completed FROM todos WHERE id=?", id).Scan(&todo.ID, &todo.Title, &todo.Completed)
 	if err != nil {
 		c.String(http.StatusNotFound, "")
 		return
 	}
 
-	c.HTML(http.StatusOK, "todo-item", Todo)
+	c.HTML(http.StatusOK, "todo-item", todo)
 }
 
 func editTodoHandler(c *gin.Context) {
-
 	id := c.Param("id")
 
+	var todo models.Todo
 	err := db.DB.QueryRow(
 		"SELECT id, title, completed FROM todos WHERE id=?",
 		id,
 	).Scan(
-		&Todo.ID,
-		&Todo.Title,
-		&Todo.Completed,
+		&todo.ID,
+		&todo.Title,
+		&todo.Completed,
 	)
 
 	if err != nil {
@@ -86,7 +91,7 @@ func editTodoHandler(c *gin.Context) {
 		return
 	}
 
-	c.HTML(http.StatusOK, "todo-edit", Todo)
+	c.HTML(http.StatusOK, "todo-edit", todo)
 }
 
 func updateTodoHandler(c *gin.Context) {

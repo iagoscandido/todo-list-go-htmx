@@ -1,6 +1,6 @@
 {{define "todo-item"}}
 
-<div id="todo-{{.ID}}" class="px-6 py-4 flex items-center justify-between">
+<li id="todo-{{.ID}}" class="px-6 py-4 flex items-center justify-between">
   <div class="flex items-center gap-3">
     <input type="checkbox" {{if .Completed}}checked{{end}} />
 
@@ -14,6 +14,6 @@
   >
     Edit
   </button>
-</div>
+</li>
 
 {{end}}

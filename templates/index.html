@@ -22,14 +22,14 @@
           <h2 class="font-semibold text-zinc-700">Tasks</h2>
         </div>
 
-        <div id="todo-list" class="divide-y divide-zinc-200">
+        <ul id="todo-list" class="divide-y divide-zinc-200">
           {{range .Todos}} {{template "todo-item" .}} {{end}} {{if not .Todos}}
-          <div class="px-6 py-4 text-center text-zinc-400">
+          <span class="px-6 py-4 text-center text-zinc-400">
             Nenhuma outra tarefa.
-          </div>
+          </span>
 
           {{end}}
-        </div>
+        </ul>
       </section>
     </main>
   </body>
