@@ -3,6 +3,7 @@ package main
 import (
 	"learning-go-htmx/db"
 	"net/http"
+	"strconv"
 
 	"learning-go-htmx/models"
 
@@ -55,6 +56,64 @@ func addTodoHandler(c *gin.Context) {
 
 }
 
+func cancelEditTodo(c *gin.Context) {
+	id := c.Param("id")
+
+	err := db.DB.QueryRow("SELECT id, title, completed FROM todos WHERE id=?", id).Scan(&Todo.ID, &Todo.Title, &Todo.Completed)
+	if err != nil {
+		c.String(http.StatusNotFound, "")
+		return
+	}
+
+	c.HTML(http.StatusOK, "todo-item", Todo)
+}
+
+func editTodoHandler(c *gin.Context) {
+
+	id := c.Param("id")
+
+	err := db.DB.QueryRow(
+		"SELECT id, title, completed FROM todos WHERE id=?",
+		id,
+	).Scan(
+		&Todo.ID,
+		&Todo.Title,
+		&Todo.Completed,
+	)
+
+	if err != nil {
+		c.String(http.StatusNotFound, "Todo não encontrada")
+		return
+	}
+
+	c.HTML(http.StatusOK, "todo-edit", Todo)
+}
+
+func updateTodoHandler(c *gin.Context) {
+	idStr := c.Param("id")
+	title := c.PostForm("title")
+
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		c.String(http.StatusBadRequest, "Invalid ID")
+		return
+	}
+
+	_, err = db.DB.Exec("UPDATE todos SET title=? WHERE id=?", title, id)
+
+	if err != nil {
+		c.String(http.StatusInternalServerError, err.Error())
+		return
+	}
+
+	todo := models.Todo{
+		ID:    id,
+		Title: title,
+	}
+
+	c.HTML(http.StatusOK, "todo-item", todo)
+}
+
 func main() {
 	db.InitDB()
 	defer db.DB.Close()
@@ -65,6 +124,9 @@ func main() {
 
 	r.GET("/", homeHandler)
 	r.POST("/todos", addTodoHandler)
+	r.GET("/todos/:id/edit", editTodoHandler)
+	r.PUT("/todos/:id", updateTodoHandler)
+	r.GET("/todos/:id", cancelEditTodo)
 
 	r.Run(":8080")
 }

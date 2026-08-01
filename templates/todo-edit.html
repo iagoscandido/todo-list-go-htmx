@@ -1,0 +1,29 @@
+{{define "todo-edit"}}
+
+<form
+  id="todo-{{.ID}}"
+  hx-put="/todos/{{.ID}}"
+  hx-target="#todo-{{.ID}}"
+  hx-swap="outerHTML"
+  class="px-6 py-4 flex gap-2"
+>
+  <input
+    name="title"
+    value="{{.Title}}"
+    class="flex-1 border rounded px-3 py-2"
+  />
+
+  <button class="bg-green-600 text-white px-4 rounded">Salvar</button>
+
+  <button
+    type="button"
+    hx-get="/todos/{{.ID}}"
+    hx-target="#todo-{{.ID}}"
+    hx-swap="outerHTML"
+    class="bg-gray-300 px-4 rounded"
+  >
+    Cancelar
+  </button>
+</form>
+
+{{end}}

@@ -1,14 +1,19 @@
 {{define "todo-item"}}
 
-<div class="px-6 py-4 flex items-center gap-3">
-  <input
-    type="checkbox"
-    {{if
-    .Completed}}checked{{end}}
-    class="size-5 rounded border-zinc-300"
-  />
+<div id="todo-{{.ID}}" class="px-6 py-4 flex items-center justify-between">
+  <div class="flex items-center gap-3">
+    <input type="checkbox" {{if .Completed}}checked{{end}} />
 
-  <span>{{.Title}}</span>
+    <span>{{.Title}}</span>
+  </div>
+  <button
+    hx-get="/todos/{{.ID}}/edit"
+    hx-target="#todo-{{.ID}}"
+    hx-swap="outerHTML"
+    class="text-sm text-blue-600"
+  >
+    Edit
+  </button>
 </div>
 
 {{end}}
