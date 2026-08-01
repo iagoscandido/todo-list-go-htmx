@@ -13,14 +13,16 @@
     class="flex-1 border rounded px-3 py-2"
   />
 
-  <button class="bg-green-600 text-white px-4 rounded">Salvar</button>
+  <button class="bg-green-600 text-white px-4 rounded hover:bg-green-700">
+    Salvar
+  </button>
 
   <button
     type="button"
     hx-get="/todos/{{.ID}}"
     hx-target="#todo-{{.ID}}"
     hx-swap="outerHTML"
-    class="bg-gray-300 px-4 rounded"
+    class="bg-gray-300 px-4 rounded hover:bg-gray-400"
   >
     Cancelar
   </button>
