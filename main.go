@@ -1,6 +1,7 @@
 package main
 
 import (
+	"learning-go-htmx/controllers"
 	"learning-go-htmx/db"
 	"net/http"
 	"strconv"
@@ -37,26 +38,6 @@ func homeHandler(c *gin.Context) {
 	c.HTML(http.StatusOK, "index.html", gin.H{
 		"Todos": todos,
 	})
-}
-
-func addTodoHandler(c *gin.Context) {
-	title := c.PostForm("title")
-	addTodoQuery, err := db.DB.Exec("INSERT INTO todos (title, completed) VALUES (?, ?)", title, false)
-
-	if err != nil {
-		c.String(http.StatusInternalServerError, err.Error())
-		return
-	}
-
-	id, _ := addTodoQuery.LastInsertId()
-	newTodo := models.Todo{
-		ID:        int(id),
-		Title:     title,
-		Completed: false,
-	}
-
-	c.HTML(http.StatusOK, "todo-item", newTodo)
-
 }
 
 func cancelEditTodo(c *gin.Context) {
@@ -144,7 +125,7 @@ func main() {
 	r.LoadHTMLGlob("templates/*")
 
 	r.GET("/", homeHandler)
-	r.POST("/todos", addTodoHandler)
+	r.POST("/todos", controllers.CreateTodoController)
 	r.GET("/todos/:id/edit", editTodoHandler)
 	r.PUT("/todos/:id", updateTodoHandler)
 	r.GET("/todos/:id", cancelEditTodo)
