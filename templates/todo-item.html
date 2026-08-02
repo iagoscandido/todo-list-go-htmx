@@ -6,14 +6,24 @@
 
     <span>{{.Title}}</span>
   </div>
-  <button
-    hx-get="/todos/{{.ID}}/edit"
-    hx-target="#todo-{{.ID}}"
-    hx-swap="outerHTML"
-    class="bg-blue-600 text-white px-4 rounded hover:bg-blue-700"
-  >
-    Edit
-  </button>
+  <div>
+    <button
+      hx-get="/todos/{{.ID}}/edit"
+      hx-target="#todo-{{.ID}}"
+      hx-swap="outerHTML"
+      class="bg-blue-600 text-white px-4 rounded hover:bg-blue-700"
+    >
+      Edit
+    </button>
+    <button
+      hx-delete="/todos/{{.ID}}"
+      hx-target="#todo-{{.ID}}"
+      hx-swap="outerHTML"
+      class="bg-red-600 text-white px-4 rounded hover:bg-red-700"
+    >
+      Delete
+    </button>
+  </div>
 </li>
 
 {{end}}

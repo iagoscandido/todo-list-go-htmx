@@ -119,6 +119,22 @@ func updateTodoHandler(c *gin.Context) {
 	c.HTML(http.StatusOK, "todo-item", todo)
 }
 
+func deleteTodoHandler(c *gin.Context) {
+	idStr := c.Param("id")
+
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		c.String(http.StatusBadRequest, "Invalid ID")
+		return
+	}
+
+	_, err = db.DB.Exec("DELETE FROM todos WHERE id=?", id)
+	if err != nil {
+		c.String(http.StatusInternalServerError, err.Error())
+	}
+
+}
+
 func main() {
 	db.InitDB()
 	defer db.DB.Close()
@@ -132,6 +148,7 @@ func main() {
 	r.GET("/todos/:id/edit", editTodoHandler)
 	r.PUT("/todos/:id", updateTodoHandler)
 	r.GET("/todos/:id", cancelEditTodo)
+	r.DELETE("/todos/:id", deleteTodoHandler)
 
 	r.Run(":8080")
 }
