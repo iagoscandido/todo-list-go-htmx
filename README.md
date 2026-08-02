@@ -18,9 +18,41 @@
        go run main.go
    ```
 
-## Tecnlogogies
+## Technologies
 
+- Go
 - Gin
-- Sqlite3
-- htmx
-- tailwindcss
+- HTMX
+- Tailwindcss
+
+## Project Structure
+
+```md
+.
+├── controllers
+│ └── todoController.go
+├── db
+│ └── db.go
+├── go.mod
+├── go.sum
+├── main.go
+├── models
+│ └── todo.go
+├── README.md
+├── repository
+│ └── todoRepository.go
+├── services
+│ └── todoService.go
+├── static
+│ └── js
+│ └── htmx.min.js
+├── templates
+│ ├── form.html
+│ ├── index.html
+│ ├── todo-edit.html
+│ └── todo-item.html
+├── todos.db
+└── views
+
+10 directories, 15 files
+```
