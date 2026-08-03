@@ -19,3 +19,13 @@ func CreateTodo(title string) (models.Todo, error) {
 
 	return repository.Create(todo)
 }
+
+func FindAllTodos() ([]models.Todo, error) {
+	todos, err := repository.FindAll(models.Todo{})
+
+	if err != nil {
+		return nil, errors.New("No todos found")
+	}
+
+	return todos, nil
+}

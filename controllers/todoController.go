@@ -19,3 +19,16 @@ func CreateTodoController(c *gin.Context) {
 
 	c.HTML(http.StatusCreated, "todo-item", todo)
 }
+
+func FindAllTodosController(c *gin.Context) {
+	todos, err := services.FindAllTodos()
+
+	if err != nil {
+		c.String(http.StatusNotFound, err.Error())
+		return
+	}
+
+	c.HTML(http.StatusOK, "index.html", gin.H{
+		"Todos": todos,
+	})
+}

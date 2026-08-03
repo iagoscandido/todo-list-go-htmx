@@ -11,35 +11,6 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func homeHandler(c *gin.Context) {
-	rows, err := db.DB.Query("SELECT id, title, completed FROM todos")
-	if err != nil {
-		c.String(http.StatusInternalServerError, err.Error())
-		return
-	}
-
-	defer rows.Close()
-
-	var todos []models.Todo
-
-	for rows.Next() {
-
-		var todo models.Todo
-
-		rows.Scan(&todo.ID, &todo.Title, &todo.Completed)
-		todos = append(todos, todo)
-	}
-
-	if err := rows.Err(); err != nil {
-		c.String(http.StatusInternalServerError, err.Error())
-		return
-	}
-
-	c.HTML(http.StatusOK, "index.html", gin.H{
-		"Todos": todos,
-	})
-}
-
 func cancelEditTodo(c *gin.Context) {
 	id := c.Param("id")
 
@@ -124,7 +95,7 @@ func main() {
 	r.Static("/static", "./static")
 	r.LoadHTMLGlob("templates/*")
 
-	r.GET("/", homeHandler)
+	r.GET("/", controllers.FindAllTodosController)
 	r.POST("/todos", controllers.CreateTodoController)
 	r.GET("/todos/:id/edit", editTodoHandler)
 	r.PUT("/todos/:id", updateTodoHandler)
